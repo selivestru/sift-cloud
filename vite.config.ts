@@ -36,10 +36,16 @@ export default defineConfig({
     overrides: [
       {
         files: ['apps/web/**'],
-        plugins: ['react', 'oxc'],
+        plugins: ['react', 'oxc', 'react-perf', 'typescript', 'unicorn', 'vitest'],
         rules: {
           'react/rules-of-hooks': 'error',
           'react/only-export-components': ['warn', { allowConstantExport: true }],
+        },
+      },
+      {
+        files: ['apps/web/src/routes/**'],
+        rules: {
+          'react/only-export-components': 'off',
         },
       },
       {
