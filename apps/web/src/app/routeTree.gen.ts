@@ -9,35 +9,12 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './../routes/__root'
-<<<<<<< HEAD
-
-export interface FileRoutesByFullPath {}
-export interface FileRoutesByTo {}
-export interface FileRoutesById {
-  __root__: typeof rootRouteImport
-}
-export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: never
-  fileRoutesByTo: FileRoutesByTo
-  to: never
-  id: '__root__'
-  fileRoutesById: FileRoutesById
-}
-export interface RootRouteChildren {}
-
-declare module '@tanstack/react-router' {
-  interface FileRoutesByPath {}
-}
-
-const rootRouteChildren: RootRouteChildren = {}
-=======
-import { Route as IndexRouteImport } from './../routes/index'
-import { Route as AuthRouteRouteImport } from './../routes/_auth/route'
 import { Route as AuthForgotPasswordRouteImport } from './../routes/_auth/forgot-password'
 import { Route as AuthLoginRouteImport } from './../routes/_auth/login'
 import { Route as AuthRegisterRouteImport } from './../routes/_auth/register'
 import { Route as AuthResetPasswordRouteImport } from './../routes/_auth/reset-password'
+import { Route as AuthRouteRouteImport } from './../routes/_auth/route'
+import { Route as IndexRouteImport } from './../routes/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -94,8 +71,7 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    '/' | '/forgot-password' | '/login' | '/register' | '/reset-password'
+  fullPaths: '/' | '/forgot-password' | '/login' | '/register' | '/reset-password'
   fileRoutesByTo: FileRoutesByTo
   to: '/' | '/forgot-password' | '/login' | '/register' | '/reset-password'
   id:
@@ -174,15 +150,12 @@ const AuthRouteRouteChildren: AuthRouteRouteChildren = {
   AuthResetPasswordRoute: AuthResetPasswordRoute,
 }
 
-const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
-  AuthRouteRouteChildren,
-)
+const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(AuthRouteRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRouteRoute: AuthRouteRouteWithChildren,
 }
->>>>>>> f8ddb6c (wip: add login form)
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()

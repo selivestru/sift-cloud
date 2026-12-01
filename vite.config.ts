@@ -36,11 +36,7 @@ export default defineConfig({
     overrides: [
       {
         files: ['apps/web/**'],
-<<<<<<< HEAD
         plugins: ['react', 'oxc', 'react-perf', 'typescript', 'unicorn', 'vitest'],
-=======
-        plugins: ['react', 'react-perf'],
->>>>>>> f8ddb6c (wip: add login form)
         rules: {
           'react/rules-of-hooks': 'error',
           'react/only-export-components': ['warn', { allowConstantExport: true }],
@@ -48,19 +44,13 @@ export default defineConfig({
       },
       {
         files: ['apps/web/src/routes/**'],
-<<<<<<< HEAD
-=======
         plugins: ['react', 'react-perf'],
->>>>>>> f8ddb6c (wip: add login form)
         rules: {
           'react/only-export-components': 'off',
         },
       },
       {
-<<<<<<< HEAD
-=======
         plugins: ['node'],
->>>>>>> f8ddb6c (wip: add login form)
         files: ['apps/api/**'],
         rules: {
           'typescript/no-explicit-any': 'off',

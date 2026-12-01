@@ -3,7 +3,7 @@ import { Button } from '@heroui/react'
 import { useLoginForm } from '../hooks/useLoginForm'
 
 export const LoginForm = () => {
-  const { form, mutation } = useLoginForm()
+  const { form } = useLoginForm()
 
   return (
     <form
