@@ -1,6 +1,6 @@
+import { loginSchema, type LoginFormValues } from '@sift-cloud/shared'
 import { useForm } from '@tanstack/react-form'
 
-import { loginSchema, type LoginFormValues } from '../schemas/login.schema'
 import { useLoginMutation } from './useLoginMutation'
 
 const defaultValues: LoginFormValues = {
@@ -17,7 +17,7 @@ export const useLoginForm = () => {
       onChange: loginSchema,
     },
     onSubmit: async ({ value }) => {
-      await mutation.mutateAsync(value)
+      console.log('value', value)
     },
   })
 

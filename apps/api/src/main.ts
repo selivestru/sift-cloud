@@ -21,6 +21,8 @@ async function bootstrap() {
 
   app.useGlobalPipes(new StandardSchemaValidationPipe())
 
+  app.enableShutdownHooks()
+
   await app.listen(port)
 }
 

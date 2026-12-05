@@ -1,4 +1,9 @@
-import { Button } from '@heroui/react'
+import { Button, FieldError, Label, Spinner, TextField } from '@heroui/react'
+
+import { EmailInput } from '~/common/ui/EmailInput'
+import { PasswordInput } from '~/common/ui/PasswordInput'
+import { Show } from '~/common/ui/Show'
+import { getZodErrorMessage } from '~/common/utils/getZodErrorMessage'
 
 import { useLoginForm } from '../hooks/useLoginForm'
 
@@ -8,34 +13,54 @@ export const LoginForm = () => {
   return (
     <form
       noValidate
-      className="flex w-full max-w-sm flex-col gap-4"
+      className="space-y-4"
       onSubmit={(event) => {
         event.preventDefault()
         void form.handleSubmit()
       }}
     >
-      {/* <form.AppField name="email">
+      <form.Field name="email">
         {(field) => (
-          <field.TextField label="Email" type="email" autoComplete="username" isRequired />
+          <TextField
+            name={field.name}
+            value={field.state.value}
+            onChange={field.handleChange}
+            onBlur={field.handleBlur}
+            isInvalid={field.state.meta.errors.length > 0}
+          >
+            <Label>Email</Label>
+            <EmailInput autoComplete="email" placeholder="Enter your email" />
+            <FieldError>{getZodErrorMessage(field.state.meta.errors[0])}</FieldError>
+          </TextField>
         )}
-      </form.AppField>
-      <form.AppField name="password">
+      </form.Field>
+      <form.Field name="password">
         {(field) => (
-          <field.TextField
-            label="Password"
-            type="password"
-            autoComplete="current-password"
-            isRequired
-          />
+          <TextField
+            name={field.name}
+            value={field.state.value}
+            onChange={field.handleChange}
+            onBlur={field.handleBlur}
+            isInvalid={field.state.meta.errors.length > 0}
+          >
+            <Label>Password</Label>
+            <PasswordInput autoComplete="current-password" placeholder="Enter your password" />
+            <FieldError>{getZodErrorMessage(field.state.meta.errors[0])}</FieldError>
+          </TextField>
         )}
-      </form.AppField> */}
-
-      {/* {mutation.isError && <p role="alert">{loginErrorMessage(mutation.error)}</p>} */}
+      </form.Field>
 
       <form.Subscribe selector={(state) => state.isSubmitting}>
         {(isSubmitting) => (
-          <Button type="submit" isPending={isSubmitting} isDisabled={isSubmitting}>
-            Sign in
+          <Button fullWidth type="submit" isPending={isSubmitting} isDisabled={isSubmitting}>
+            {({ isPending }) => (
+              <>
+                <Show when={isPending}>
+                  <Spinner color="current" size="sm" />
+                </Show>
+                {isPending ? 'Signing in...' : 'Sign In'}
+              </>
+            )}
           </Button>
         )}
       </form.Subscribe>

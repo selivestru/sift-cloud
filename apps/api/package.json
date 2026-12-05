@@ -12,10 +12,15 @@
     "test": "vp test --passWithNoTests"
   },
   "dependencies": {
+    "@nestjs/authentication": "^1.0.0",
     "@nestjs/common": "^12.0.1",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.0.1",
+    "@nestjs/mapped-types": "*",
     "@nestjs/platform-node": "^12.6.0",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "7",
+    "@sift-cloud/shared": "workspace:*",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
     "zod": "^4.6.7"
@@ -27,6 +32,8 @@
     "@types/express": "^5.0.0",
     "@types/node": "^24.0.0",
     "@types/supertest": "^7.0.0",
+    "dotenv": "^18.0.10",
+    "prisma": "7",
     "source-map-support": "^0.5.21",
     "supertest": "^7.0.0",
     "typescript": "^6.0.2",

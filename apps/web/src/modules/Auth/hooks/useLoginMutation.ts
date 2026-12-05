@@ -1,8 +1,8 @@
+import { type LoginFormValues } from '@sift-cloud/shared'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { api } from '~/common/api'
 
-import { type LoginFormValues } from '../schemas/login.schema'
 import { meSchema } from '../schemas/me.schema'
 import { currentUserQueryOptions } from './useCurrentUser'
 
