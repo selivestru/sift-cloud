@@ -1,8 +1,12 @@
 import { AuthenticationModule } from '@nestjs/authentication'
-import { Module } from '@nestjs/common'
-import { ConfigModule } from '@nestjs/config'
+import { BadRequestException, Module, StandardSchemaValidationPipe } from '@nestjs/common'
+import { ConfigModule, ConfigService } from '@nestjs/config'
+import { APP_FILTER, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core'
+import { LoggerModule, type Params } from 'nestjs-pino'
 
-import { envSchema } from './app/env.schema.js'
+import { type Env, envSchema } from './app/env.schema.js'
+import { ApiExceptionFilter } from './app/http/api-exception.filter.js'
+import { ApiResponseInterceptor } from './app/http/api-response.interceptor.js'
 import { PrismaModule } from './infrastructure/prisma/prisma.module.js'
 import { AuthModule } from './modules/auth/auth.module.js'
 import { UsersModule } from './modules/users/users.module.js'
@@ -13,6 +17,31 @@ import { UsersModule } from './modules/users/users.module.js'
       isGlobal: true,
       validationSchema: envSchema,
       skipProcessEnv: true,
+    }),
+    LoggerModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (config: ConfigService<Env, true>): Params => ({
+        pinoHttp: {
+          transport:
+            config.get('NODE_ENV', { infer: true }) === 'development'
+              ? { target: 'pino-pretty', options: { colorize: true } }
+              : undefined,
+          serializers: {
+            req: (req) => ({
+              id: req.id,
+              method: req.method,
+              url: req.url?.split('?')[0],
+            }),
+            res: (res) => ({ statusCode: res.statusCode }),
+          },
+          customLogLevel: (_req, res, error) => {
+            if (error || res.statusCode >= 500) return 'error'
+            if (res.statusCode >= 400) return 'warn'
+            return 'info'
+          },
+        },
+      }),
     }),
     AuthenticationModule.forRoot({
       session: {
@@ -25,6 +54,28 @@ import { UsersModule } from './modules/users/users.module.js'
     UsersModule,
   ],
   controllers: [],
-  providers: [],
+  providers: [
+    { provide: APP_FILTER, useClass: ApiExceptionFilter },
+    { provide: APP_INTERCEPTOR, useClass: ApiResponseInterceptor },
+    {
+      provide: APP_PIPE,
+      useValue: new StandardSchemaValidationPipe({
+        exceptionFactory: (issues) =>
+          new BadRequestException(
+            {
+              message: 'Request validation failed',
+              details: issues.map(({ message, path }) => ({
+                path: (path ?? []).map((segment) => {
+                  const key = typeof segment === 'object' ? segment.key : segment
+                  return typeof key === 'symbol' ? String(key) : key
+                }),
+                message,
+              })),
+            },
+            { errorCode: 'VALIDATION_ERROR' },
+          ),
+      }),
+    },
+  ],
 })
 export class AppModule {}

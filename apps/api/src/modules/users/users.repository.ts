@@ -27,10 +27,11 @@ export class UsersRepository {
     })
   }
 
-  updatePasswordHash(id: string, passwordHash: string) {
-    return this.prismaService.user.update({
+  async updatePasswordHash(id: string, passwordHash: string) {
+    const { count } = await this.prismaService.user.updateMany({
       where: { id },
       data: { passwordHash },
     })
+    return count > 0
   }
 }

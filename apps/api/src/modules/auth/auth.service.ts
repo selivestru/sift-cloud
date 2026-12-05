@@ -15,7 +15,9 @@ export class AuthService {
     const existing = await this.usersService.findByEmail(body.email)
 
     if (existing) {
-      throw new ConflictException('Email already registered')
+      throw new ConflictException('Email already registered', {
+        errorCode: 'RESOURCE_CONFLICT',
+      })
     }
 
     const passwordHash = await this.passwordHasher.hash(body.password)
@@ -29,14 +31,22 @@ export class AuthService {
     const valid = await this.passwordHasher.verify(body.password, existing?.passwordHash)
 
     if (!valid || !existing?.passwordHash) {
-      throw new UnauthorizedException('Invalid email or password')
+      throw new UnauthorizedException('Invalid email or password', {
+        errorCode: 'INVALID_CREDENTIALS',
+      })
     }
 
     const needsRehash = this.passwordHasher.needsRehash(existing.passwordHash)
 
     if (needsRehash) {
       const passwordHash = await this.passwordHasher.hash(body.password)
-      await this.usersService.updatePasswordHash(existing.id, passwordHash)
+      const updated = await this.usersService.updatePasswordHash(existing.id, passwordHash)
+
+      if (!updated) {
+        throw new UnauthorizedException('Invalid email or password', {
+          errorCode: 'INVALID_CREDENTIALS',
+        })
+      }
     }
 
     return existing
