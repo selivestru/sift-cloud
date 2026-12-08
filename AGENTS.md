@@ -1,31 +1,39 @@
 <!--VITE PLUS START-->
 
-# Using Vite+, the Unified Toolchain for the Web
+# SiftCloud workspace
 
-This project is using Vite+, a unified toolchain built on top of Vite, Rolldown, Vitest, tsdown, Oxlint, Oxfmt, and Vite Task. Vite+ wraps runtime management, package management, and frontend tooling in a single global CLI called `vp`. Vite+ is distinct from Vite, and it invokes Vite through `vp dev` and `vp build`. Run `vp help` to print a list of commands and `vp <command> --help` for information about a specific command.
+## Commands
 
-Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.dev/guide/.
+- Run `vp install` at the root on a fresh checkout or after dependency changes. The workspace uses `bun.lock`; Node and Bun requirements are in the root `package.json`. If setup fails, run `vp env doctor`.
+- Use `vp run web:dev` and `vp run api:dev` from the root. `vp dev` / `vp build` invoke Vite+ built-ins and bypass package scripts, including the web build's `tsrs -b` and the API's Nest build.
+- Both apps consume `@sift-cloud/shared` from `packages/shared/dist`, including its declarations. Run `vp run @sift-cloud/shared#build` before focused app commands on a fresh checkout and after shared schema changes; `vp run @sift-cloud/shared#dev` watches it.
+- Run `vp run ready` for `vp check` → recursive tests → recursive builds. For focused checks use `vp lint <path>`, `vp run web#build` (or `api#build`), and `vp run web#test <path>` (or `api#test`). Package test scripts allow no matches; bare `vp test` does not.
+- Use `vpx <file.ts>` for standalone TypeScript scripts; no separate TS runner is needed.
 
-## Built-in Commands vs Scripts
+## Local setup
 
-`vp <name>` runs a built-in command. `vp run <name>` runs a `package.json` script or a `vite.config.ts` task. Scripts cannot overwrite built-ins, so `vp dev` and `vp run dev` may do different things. Check `package.json` and `vite.config.ts` first, and run `vp run <name>` when the project defines a script or task with that name.
+- `docker compose up -d db redis` runs local Postgres and Redis on ports 5432 and 6379. Compose reads `POSTGRES_DB`, `POSTGRES_USER` and `POSTGRES_PASSWORD`; `apps/api/.env` needs `DATABASE_URL` and `REDIS_URL` (see `apps/api/src/app/env.schema.ts`).
+- From `apps/api`, run `bun run prisma generate --config prisma7.config.ts` on a fresh checkout before checks or builds, and after schema changes. The client in `src/generated/prisma` is ignored and the API build does not generate it. To initialize an empty local database (no migrations are tracked), use `bun run prisma db push --config prisma7.config.ts` against that local database.
+- Set `VITE_BASE_URL=http://localhost:5000/api` in `apps/web/.env` for local dev. The API uses the `/api` prefix and credentialed CORS; its default allowed origin is `http://localhost:3000`. Keep the web origin and `ORIGIN` aligned if you change either.
 
-## Running Scripts
+## Code boundaries
 
-Run TypeScript and JavaScript files with `vpx <file>`, for example `vpx ./scripts/seed.ts --dry-run`. It handles enums, decorators, JSX, and tsconfig `paths`, so do not add `tsx` or `ts-node` to run scripts. `vpx --watch <file>` reruns the file when a file it uses changes, in place of `tsx watch`. `vp node <file>` runs plain Node.js.
+- Web follows [FEOD](https://feod.dev/base/briefly.html).
+- Web entrypoint: `apps/web/src/app/main.tsx`. Edit routes under `apps/web/src/routes`; the web dev/build plugin regenerates the tracked `src/app/routeTree.gen.ts`. Review the generated diff with route changes; don't hand-edit it.
+- The root route checks the cookie session through `currentUserQueryOptions`. Map `/auth/me` HTTP `401` to cacheable `null` in the query; handling it only in `beforeLoad` causes guest navigation to refetch.
+- Web uses HeroUI for components: use `heroui-react` for components and `heroui-theming` for global styling. Use `cn` for conditional classes and keep corners square. `globals.css` sets an 18px root, so check `rem`-based sizes before combining them with pixel widths.
+- Source web icons from `react-icons` and save each SVG as a standalone component in `apps/web/src/common/assets`.
+- The API is modular: `apps/api/src/modules` contains feature modules, `common` contains reusable code, and `infrastructure` contains external integrations such as PostgreSQL and Redis.
+- API wiring is in `apps/api/src/main.ts` and `app.module.ts`: Nest `NodeAdapter`, global Standard Schema validation, and `{ data: ... }` for successful JSON responses. Check the interceptor and client parser together when changing response shapes.
 
-## Tool Versions
+## Coding conventions
 
-Run `vp toolchain` to show versions and relationships in the active Vite+
-release. Add a tool name to select part of the graph. For example, run
-`vp toolchain vite`. Use `--global` to ignore the local `vite-plus` package. Use
-`vp why <package>` to show the package-manager dependency graph.
-
-## Review Checklist
-
-- [ ] Run `vp install` after pulling remote changes and before getting started.
-- [ ] Run `vp check` and `vp test` to format, lint, type check and test changes.
-- [ ] Check if there are `vite.config.ts` tasks or `package.json` scripts necessary for validation, run via `vp run <script>`.
-- [ ] If setup, runtime, or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
+- `~/` resolves to each app's own `src`. API relative imports use `.js` in TypeScript.
+- Use `import type` or inline `import { type ... }` for type-only imports. Refer to React types as `React.*` (e.g. `React.ReactNode`) without importing them.
+- Export explicitly with `export { ... }`; do not use `export *`.
+- Use Zod for validation.
+- Prefer arrow functions where possible. Use `??` for fallbacks that should preserve `false`, `0`, and `''`.
+- For conditional rendering, use `Show` from `~/common/ui/Show`; for multiple branches, use `run` from `~/common/utils/run`.
+- Do not add code comments.
 
 <!--VITE PLUS END-->
