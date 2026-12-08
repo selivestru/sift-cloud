@@ -121,9 +121,9 @@ describe.skipIf(!url)('RedisSessionStore', () => {
     }),
     { contracts: ['sessions'], concurrent: true },
   )
-  for (const contract of cases) {
-    it(contract.name, contract.run)
-  }
+  it.each(cases)('$name', async (contract) => {
+    await expect(contract.run()).resolves.toBeUndefined()
+  })
   afterAll(async () => {
     await Promise.all([...created].map((id) => store.deleteSession(id)))
   })
