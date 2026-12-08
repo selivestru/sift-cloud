@@ -2,16 +2,14 @@
 @import '@heroui/styles';
 @import '@fontsource-variable/geist';
 
-:root {
-  --font-geist: 'Geist Variable', sans-serif;
-}
-
 :root,
 .light,
 .default,
 [data-theme='light'],
 [data-theme='default'] {
   /* Theme Colors (Light Mode) */
+
+  /* HeroUI */
   --accent: oklch(62.04% 0.195 253.83);
   --accent-foreground: oklch(99.11% 0 0);
   --background: oklch(97.02% 0.0015 253.83);
@@ -47,9 +45,10 @@
   /* Border Radius */
   --radius: 0;
   --field-radius: 0;
+  /* HeroUI */
 
   /* Font Family */
-  --font-sans: var(--font-geist);
+  --font-sans: 'Geist Variable', sans-serif;
 }
 
 .dark,

@@ -1,8 +1,15 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 
 import { Sidebar } from '~/modules/Sidebar'
 
 export const Route = createFileRoute('/app')({
+  beforeLoad: ({ context }) => {
+    const { user } = context
+
+    if (!user) {
+      throw redirect({ to: '/login' })
+    }
+  },
   component: RouteComponent,
 })
 

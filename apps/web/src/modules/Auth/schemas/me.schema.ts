@@ -1,5 +1,11 @@
 import { z } from 'zod'
 
 export const meSchema = z.object({
-  id: z.string().min(1),
+  data: z.object({
+    id: z.uuidv7(),
+    email: z.email(),
+    createdAt: z.iso.datetime(),
+  }),
 })
+
+export type User = z.infer<typeof meSchema>

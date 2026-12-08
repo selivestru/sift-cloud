@@ -22,10 +22,10 @@ import { UsersModule } from './modules/users/users.module.js'
     LoggerModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (config: ConfigService<Env, true>): Params => ({
+      useFactory: (configService: ConfigService<Env, true>): Params => ({
         pinoHttp: {
           transport:
-            config.get('NODE_ENV', { infer: true }) === 'development'
+            configService.get('NODE_ENV', { infer: true }) === 'development'
               ? { target: 'pino-pretty', options: { colorize: true } }
               : undefined,
           serializers: {
@@ -44,11 +44,16 @@ import { UsersModule } from './modules/users/users.module.js'
         },
       }),
     }),
-    AuthenticationModule.forRoot({
-      session: {
-        absoluteTtl: '7d',
-        idleTtl: '1d',
-      },
+    AuthenticationModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService<Env, true>) => ({
+        session: {
+          absoluteTtl: '7d',
+          idleTtl: '1d',
+          trustedOrigins: configService.get('ORIGIN', { infer: true }),
+        },
+      }),
     }),
     PrismaModule,
     AuthModule,

@@ -1,6 +1,7 @@
 import { Button, FieldError, Label, Spinner, TextField } from '@heroui/react'
 
 import { EmailInput } from '~/common/ui/EmailInput'
+import { ErrorAlert } from '~/common/ui/ErrorAlert'
 import { PasswordInput } from '~/common/ui/PasswordInput'
 import { Show } from '~/common/ui/Show'
 import { getZodErrorMessage } from '~/common/utils/getZodErrorMessage'
@@ -8,7 +9,7 @@ import { getZodErrorMessage } from '~/common/utils/getZodErrorMessage'
 import { useLoginForm } from '../hooks/useLoginForm'
 
 export const LoginForm = () => {
-  const { form } = useLoginForm()
+  const { form, submit, submitError } = useLoginForm()
 
   return (
     <form
@@ -16,13 +17,16 @@ export const LoginForm = () => {
       className="space-y-4"
       onSubmit={(event) => {
         event.preventDefault()
-        void form.handleSubmit()
+        void submit()
       }}
     >
+      <ErrorAlert title="Couldn’t sign in" message={submitError} />
+
       <form.Field name="email">
         {(field) => (
           <TextField
             name={field.name}
+            validationBehavior="aria"
             value={field.state.value}
             onChange={field.handleChange}
             onBlur={field.handleBlur}
@@ -38,6 +42,7 @@ export const LoginForm = () => {
         {(field) => (
           <TextField
             name={field.name}
+            validationBehavior="aria"
             value={field.state.value}
             onChange={field.handleChange}
             onBlur={field.handleBlur}

@@ -11,6 +11,7 @@ export const useRegisterMutation = () => {
 
   return useMutation({
     mutationKey: ['auth', 'register'],
+    networkMode: 'always',
     mutationFn: async (body: RegisterFormValues) => {
       return api.post('/auth/register', { json: body }).json(meSchema)
     },

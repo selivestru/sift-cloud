@@ -1,6 +1,13 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/_auth')({
+  beforeLoad: ({ context }) => {
+    const { user } = context
+
+    if (user) {
+      throw redirect({ to: '/app' })
+    }
+  },
   component: RouteComponent,
 })
 

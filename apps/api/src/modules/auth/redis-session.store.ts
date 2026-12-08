@@ -7,73 +7,73 @@ import { Injectable, ServiceUnavailableException } from '@nestjs/common'
 
 import { RedisService } from '~/infrastructure/redis/redis.service.js'
 
-const prefix = 'sift-cloud:auth:'
+const prefix = 'auth:'
 const sessionKey = (id: string) => `${prefix}session:${id}`
 const userKey = (id: string) => `${prefix}user-sessions:${id}`
 
 const createScript = `
-local kind = redis.call('TYPE', KEYS[2]).ok
-if kind ~= 'none' and kind ~= 'set' then return redis.error_reply('Invalid session index') end
-if redis.call('EXISTS', KEYS[1]) ~= 0 then return redis.error_reply('Duplicate session') end
-local added = redis.pcall('SADDEX', KEYS[2], 'MNX', 'PXAT', ARGV[2], 'MEMBERS', 1, ARGV[1])
-if type(added) == 'table' and added.err then return added end
-if added ~= 1 then return redis.error_reply('Duplicate session index') end
-local saved = redis.pcall('HSET', KEYS[1], 'record', ARGV[3], 'activity', ARGV[4])
-if type(saved) == 'table' and saved.err then
-  redis.call('SREM', KEYS[2], ARGV[1])
-  return saved
-end
-local expiry = redis.pcall('PEXPIREAT', KEYS[1], ARGV[2])
-if type(expiry) == 'table' and expiry.err then
-  redis.call('DEL', KEYS[1])
-  redis.call('SREM', KEYS[2], ARGV[1])
-  return expiry
-end
-return 1
+  local kind = redis.call('TYPE', KEYS[2]).ok
+  if kind ~= 'none' and kind ~= 'set' then return redis.error_reply('Invalid session index') end
+  if redis.call('EXISTS', KEYS[1]) ~= 0 then return redis.error_reply('Duplicate session') end
+  local added = redis.pcall('SADDEX', KEYS[2], 'MNX', 'PXAT', ARGV[2], 'MEMBERS', 1, ARGV[1])
+  if type(added) == 'table' and added.err then return added end
+  if added ~= 1 then return redis.error_reply('Duplicate session index') end
+  local saved = redis.pcall('HSET', KEYS[1], 'record', ARGV[3], 'activity', ARGV[4])
+  if type(saved) == 'table' and saved.err then
+    redis.call('SREM', KEYS[2], ARGV[1])
+    return saved
+  end
+  local expiry = redis.pcall('PEXPIREAT', KEYS[1], ARGV[2])
+  if type(expiry) == 'table' and expiry.err then
+    redis.call('DEL', KEYS[1])
+    redis.call('SREM', KEYS[2], ARGV[1])
+    return expiry
+  end
+  return 1
 `
 
 const touchScript = `
-local value = redis.call('HGET', KEYS[1], 'activity')
-if not value then return 0 end
-if tonumber(ARGV[1]) > tonumber(value) then
-  redis.call('HSET', KEYS[1], 'activity', ARGV[1])
-end
-return 1
+  local value = redis.call('HGET', KEYS[1], 'activity')
+  if not value then return 0 end
+  if tonumber(ARGV[1]) > tonumber(value) then
+    redis.call('HSET', KEYS[1], 'activity', ARGV[1])
+  end
+  return 1
 `
 
 const deleteScript = `
-local value = redis.call('HGET', KEYS[1], 'record')
-if not value then return 0 end
-local record = cjson.decode(value)
-if record.userId ~= ARGV[2] then return redis.error_reply('Session owner changed') end
-local kind = redis.call('TYPE', KEYS[2]).ok
-if kind ~= 'none' and kind ~= 'set' then return redis.error_reply('Invalid session index') end
-redis.call('DEL', KEYS[1])
-redis.call('SREM', KEYS[2], ARGV[1])
-return 1
+  local value = redis.call('HGET', KEYS[1], 'record')
+  if not value then return 0 end
+  local record = cjson.decode(value)
+  if record.userId ~= ARGV[2] then return redis.error_reply('Session owner changed') end
+  local kind = redis.call('TYPE', KEYS[2]).ok
+  if kind ~= 'none' and kind ~= 'set' then return redis.error_reply('Invalid session index') end
+  redis.call('DEL', KEYS[1])
+  redis.call('SREM', KEYS[2], ARGV[1])
+  return 1
 `
 
 const snapshotScript = `
-if #redis.call('SMEMBERS', KEYS[1]) ~= #ARGV then return false end
-for _, id in ipairs(ARGV) do
-  if redis.call('SISMEMBER', KEYS[1], id) == 0 then return false end
-end
-local result = {}
-for i = 2, #KEYS do
-  local value = redis.call('HMGET', KEYS[i], 'record', 'activity')
-  if value[1] and value[2] then table.insert(result, value) end
-end
-return result
+  if #redis.call('SMEMBERS', KEYS[1]) ~= #ARGV then return false end
+  for _, id in ipairs(ARGV) do
+    if redis.call('SISMEMBER', KEYS[1], id) == 0 then return false end
+  end
+  local result = {}
+  for i = 2, #KEYS do
+    local value = redis.call('HMGET', KEYS[i], 'record', 'activity')
+    if value[1] and value[2] then table.insert(result, value) end
+  end
+  return result
 `
 
 const deleteUserScript = `
-if #redis.call('SMEMBERS', KEYS[1]) ~= #ARGV then return 0 end
-for _, id in ipairs(ARGV) do
-  if redis.call('SISMEMBER', KEYS[1], id) == 0 then return 0 end
-end
-for i = 2, #KEYS do redis.call('DEL', KEYS[i]) end
-redis.call('DEL', KEYS[1])
-return 1
+  if #redis.call('SMEMBERS', KEYS[1]) ~= #ARGV then return 0 end
+  for _, id in ipairs(ARGV) do
+    if redis.call('SISMEMBER', KEYS[1], id) == 0 then return 0 end
+  end
+  for i = 2, #KEYS do redis.call('DEL', KEYS[i]) end
+  redis.call('DEL', KEYS[1])
+  return 1
 `
 
 type StoredSession = Omit<SessionRecord, 'createdAt' | 'expiresAt' | 'lastActiveAt' | 'extra'> & {

@@ -11,6 +11,7 @@ export const useLoginMutation = () => {
 
   return useMutation({
     mutationKey: ['auth', 'login'],
+    networkMode: 'always',
     mutationFn: async (body: LoginFormValues) => {
       return api.post('/auth/login', { json: body }).json(meSchema)
     },

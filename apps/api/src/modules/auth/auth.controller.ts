@@ -19,7 +19,7 @@ export class AuthController {
   ) {}
 
   @Public()
-  @Post('sign-up')
+  @Post('register')
   async signUp(@Body({ schema: registerSchema }) body: RegisterFormValues) {
     const user = await this.authService.register(body)
     await this.signInService.signIn(user.id, { method: 'password' })
@@ -27,7 +27,7 @@ export class AuthController {
   }
 
   @Public()
-  @Post('sign-in')
+  @Post('login')
   async signIn(@Body({ schema: loginSchema }) body: LoginFormValues) {
     const user = await this.authService.login(body)
     await this.signInService.signIn(user.id, { method: 'password' })
