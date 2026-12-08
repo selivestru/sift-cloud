@@ -90,7 +90,7 @@
 }
 
 html {
-  @apply scrollbar-gutter-stable overflow-x-hidden text-lg font-normal antialiased;
+  @apply overflow-x-hidden text-lg font-normal antialiased select-none;
 }
 
 body {

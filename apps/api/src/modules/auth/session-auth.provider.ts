@@ -5,8 +5,8 @@ import {
 } from '@nestjs/authentication'
 import { Injectable } from '@nestjs/common'
 
-import { PublicUser } from '../users/user.types.js'
 import { UsersService } from '../users/users.service.js'
+import { PublicUser } from '../users/users.types.js'
 import { toPublicUser } from '../users/users.utils.js'
 
 @Injectable()

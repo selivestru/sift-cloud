@@ -10,6 +10,7 @@ import { ApiResponseInterceptor } from './app/http/api-response.interceptor.js'
 import { PrismaModule } from './infrastructure/prisma/prisma.module.js'
 import { AuthModule } from './modules/auth/auth.module.js'
 import { UsersModule } from './modules/users/users.module.js'
+import { RedisModule } from './infrastructure/redis/redis.module.js';
 
 @Module({
   imports: [
@@ -52,6 +53,7 @@ import { UsersModule } from './modules/users/users.module.js'
     PrismaModule,
     AuthModule,
     UsersModule,
+    RedisModule,
   ],
   controllers: [],
   providers: [
@@ -67,7 +69,7 @@ import { UsersModule } from './modules/users/users.module.js'
               details: issues.map(({ message, path }) => ({
                 path: (path ?? []).map((segment) => {
                   const key = typeof segment === 'object' ? segment.key : segment
-                  return typeof key === 'symbol' ? String(key) : key
+                  return String(key)
                 }),
                 message,
               })),

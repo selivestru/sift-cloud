@@ -24,6 +24,7 @@ async function bootstrap() {
   })
 
   app.enableShutdownHooks()
+  app.setGlobalPrefix('api')
 
   await app.listen(port)
 }

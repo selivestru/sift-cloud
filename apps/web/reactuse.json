@@ -1,0 +1,8 @@
+{
+  "ts": true,
+  "aliases": {
+    "hooks": "src/common/hooks",
+    "utils": "src/common/utils"
+  },
+  "case": "camel"
+}

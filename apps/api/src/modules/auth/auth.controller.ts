@@ -7,7 +7,7 @@ import {
   registerSchema,
 } from '@sift-cloud/shared'
 
-import { type PublicUser } from '../users/user.types.js'
+import { type PublicUser } from '../users/users.types.js'
 import { toPublicUser } from '../users/users.utils.js'
 import { AuthService } from './auth.service.js'
 

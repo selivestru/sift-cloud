@@ -2,6 +2,7 @@ import { z } from 'zod'
 
 export const envSchema = z.object({
   DATABASE_URL: z.url(),
+  REDIS_URL: z.url(),
   NODE_ENV: z.enum(['development', 'production']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65535).default(5000),
   ORIGIN: z

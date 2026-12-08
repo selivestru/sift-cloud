@@ -1,6 +1,6 @@
 import { User } from '~/generated/prisma/client.js'
 
-import { PublicUser } from './user.types.js'
+import { PublicUser } from './users.types.js'
 
 export const toPublicUser = (user: User): PublicUser => {
   return {

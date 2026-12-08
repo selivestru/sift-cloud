@@ -9,7 +9,7 @@
     "lint": "vp lint",
     "format": "vp fmt",
     "preview": "node dist/main",
-    "test": "vp test --root ../.. apps/api --passWithNoTests"
+    "test": "vp test --passWithNoTests"
   },
   "dependencies": {
     "@nestjs/authentication": "^1.0.0",
@@ -21,6 +21,7 @@
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "7",
     "@sift-cloud/shared": "workspace:*",
+    "ioredis": "^6.1.1",
     "nestjs-pino": "^5.3.2",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
