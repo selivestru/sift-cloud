@@ -95,3 +95,23 @@ html {
 body {
   @apply bg-background text-foreground;
 }
+
+.square-spinner-indicator {
+  animation: spinner 1.2s linear infinite;
+}
+
+@keyframes spinner {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .square-spinner-indicator {
+    animation: none;
+  }
+}
