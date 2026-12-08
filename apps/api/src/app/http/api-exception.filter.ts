@@ -3,7 +3,7 @@ import { STATUS_CODES } from 'node:http'
 import { type ArgumentsHost, Catch, HttpException, HttpStatus, Logger } from '@nestjs/common'
 import { BaseExceptionFilter, HttpAdapterHost } from '@nestjs/core'
 
-import { Prisma } from '../../generated/prisma/client.js'
+import { Prisma } from '~/generated/prisma/client.js'
 
 const PRISMA_ERRORS = {
   P2002: {

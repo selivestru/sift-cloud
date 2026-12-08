@@ -8,9 +8,9 @@ import { type Env, envSchema } from './app/env.schema.js'
 import { ApiExceptionFilter } from './app/http/api-exception.filter.js'
 import { ApiResponseInterceptor } from './app/http/api-response.interceptor.js'
 import { PrismaModule } from './infrastructure/prisma/prisma.module.js'
+import { RedisModule } from './infrastructure/redis/redis.module.js'
 import { AuthModule } from './modules/auth/auth.module.js'
 import { UsersModule } from './modules/users/users.module.js'
-import { RedisModule } from './infrastructure/redis/redis.module.js';
 
 @Module({
   imports: [
