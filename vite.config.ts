@@ -19,7 +19,11 @@ export default defineConfig({
     endOfLine: 'lf',
     sortImports: true,
     sortPackageJson: true,
-    ignorePatterns: ['apps/web/src/app/routeTree.gen.ts', 'apps/api/src/generated/prisma'],
+    ignorePatterns: [
+      'apps/web/src/app/routeTree.gen.ts',
+      'apps/api/src/generated/prisma',
+      '.agents',
+    ],
     overrides: [
       {
         files: ['apps/web/**'],
@@ -34,7 +38,11 @@ export default defineConfig({
     jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
     rules: { 'vite-plus/prefer-vite-plus-imports': 'error' },
     options: { typeAware: true, typeCheck: true },
-    ignorePatterns: ['apps/web/src/app/routeTree.gen.ts', 'apps/api/src/generated/prisma'],
+    ignorePatterns: [
+      'apps/web/src/app/routeTree.gen.ts',
+      'apps/api/src/generated/prisma',
+      '.agents',
+    ],
     overrides: [
       {
         files: ['apps/web/**'],
