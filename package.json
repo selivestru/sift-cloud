@@ -10,7 +10,9 @@
   "scripts": {
     "ready": "vp check && vp run -r test && vp run -r build",
     "api:dev": "vp run api#dev",
-    "web:dev": "vp run web#dev"
+    "api:preview": "vp run api#preview",
+    "web:dev": "vp run web#dev",
+    "web:preview": "vp run web#preview"
   },
   "devDependencies": {
     "tsrs": "^7.1.0-rc.1",

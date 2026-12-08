@@ -7,6 +7,7 @@ export const SquareSpinner = ({
   size = 24,
   strokeWidth = 6,
   className,
+  color = 'var(--accent)',
   ...props
 }: SquareSpinnerProps) => {
   return (
@@ -35,7 +36,7 @@ export const SquareSpinner = ({
         y={5}
         width={54}
         height={54}
-        stroke="var(--accent)"
+        stroke={color}
         strokeWidth={strokeWidth}
         pathLength={100}
         strokeDasharray="50 50"

@@ -1,9 +1,10 @@
-import { Button, FieldError, Label, Spinner, TextField } from '@heroui/react'
+import { Button, FieldError, Label, TextField } from '@heroui/react'
 
 import { EmailInput } from '~/common/ui/EmailInput'
 import { ErrorAlert } from '~/common/ui/ErrorAlert'
 import { PasswordInput } from '~/common/ui/PasswordInput'
 import { Show } from '~/common/ui/Show'
+import { SquareSpinner } from '~/common/ui/SquareSpinner'
 import { getZodErrorMessage } from '~/common/utils/getZodErrorMessage'
 
 import { useRegisterForm } from '../hooks/useRegisterForm'
@@ -77,7 +78,7 @@ export const RegisterForm = () => {
             {({ isPending }) => (
               <>
                 <Show when={isPending}>
-                  <Spinner color="current" size="sm" />
+                  <SquareSpinner color="white" />
                 </Show>
                 {isPending ? 'Signing up...' : 'Sign Up'}
               </>

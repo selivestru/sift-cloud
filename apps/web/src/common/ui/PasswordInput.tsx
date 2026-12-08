@@ -1,18 +1,21 @@
 import { Button, InputGroup } from '@heroui/react'
 import { useState, type ComponentProps } from 'react'
-import { Eye, EyeSlash, Key5 } from 'reicon-react'
+
+import { EyeClosedIcon } from '~/common/assets/EyeClosedIcon'
+import { EyeIcon } from '~/common/assets/EyeIcon'
+import { LockIcon } from '~/common/assets/LockIcon'
 
 type PasswordInputProps = Omit<ComponentProps<typeof InputGroup.Input>, 'type'>
 
 export const PasswordInput = (props: PasswordInputProps) => {
   const [isVisible, setIsVisible] = useState(false)
 
-  const VisibleIcon = isVisible ? Eye : EyeSlash
+  const VisibleIcon = isVisible ? EyeIcon : EyeClosedIcon
 
   return (
     <InputGroup>
       <InputGroup.Prefix>
-        <Key5 className="size-4" />
+        <LockIcon className="size-4" />
       </InputGroup.Prefix>
       <InputGroup.Input type={isVisible ? 'text' : 'password'} {...props} />
       <InputGroup.Suffix className="pe-0.5">

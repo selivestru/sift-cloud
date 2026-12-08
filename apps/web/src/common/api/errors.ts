@@ -8,11 +8,21 @@ const apiErrorResponseSchema = z.object({
   details: z.unknown().optional(),
 })
 
+const validationDetailsSchema = z.array(
+  z.object({ path: z.array(z.string()), message: z.string() }),
+)
+
 type ApiError =
   | {
-      kind: 'http' | 'server' | 'validation'
+      kind: 'http' | 'server'
       status: number
       body: z.infer<typeof apiErrorResponseSchema> | undefined
+    }
+  | {
+      kind: 'validation'
+      status: number
+      body: z.infer<typeof apiErrorResponseSchema>
+      details: z.infer<typeof validationDetailsSchema> | undefined
     }
   | { kind: 'network' | 'timeout' | 'offline' | 'unknown' }
 
@@ -38,7 +48,15 @@ const normalizeApiError = (error: unknown): ApiError => {
     const body = data?.statusCode === status ? data : undefined
 
     if (status >= 500) return { kind: 'server', status, body }
-    if (body?.code === 'VALIDATION_ERROR') return { kind: 'validation', status, body }
+    if (body?.code === 'VALIDATION_ERROR') {
+      const details = validationDetailsSchema.safeParse(body.details)
+      return {
+        kind: 'validation',
+        status,
+        body,
+        details: details.success ? details.data : undefined,
+      }
+    }
     return { kind: 'http', status, body }
   }
 
