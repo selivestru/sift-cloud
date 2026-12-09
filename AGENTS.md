@@ -1,6 +1,13 @@
-<!--VITE PLUS START-->
+# SiftCloud
 
-# SiftCloud workspace
+## Communication Style
+
+- Always load and activate the `pohuy` skill at the start of every session.
+- Use `full` intensity by default.
+- Keep Pohuy mode active throughout the entire session unless explicitly disabled by the user.
+- Follow the skill's instructions for all user-facing communication.
+- Keep source code, comments, documentation, and commit messages professional and free of profanity.
+- Maintain technical accuracy and code quality regardless of communication style.
 
 ## Commands
 
@@ -35,5 +42,3 @@
 - Prefer arrow functions where possible. Use `??` for fallbacks that should preserve `false`, `0`, and `''`.
 - For conditional rendering, use `Show` from `~/common/ui/Show`; for multiple branches, use `run` from `~/common/utils/run`.
 - Do not add code comments.
-
-<!--VITE PLUS END-->

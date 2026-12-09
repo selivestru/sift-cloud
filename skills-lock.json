@@ -49,6 +49,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "pohuy": {
+      "commit": "56a6277d44c91a8a102607f60fbc08aa0eaa99f2",
+      "computedHash": "3c5bd69506a1518434a0fd499eca548458862e8da733db73d551127ab2975db8",
+      "skillPath": "skills/pohuy/SKILL.md",
+      "source": "smixs/pohuy",
+      "sourceType": "github"
+    },
     "reactuse": {
       "commit": "ec4619c8825107741b8bb6e0acf81bb3a5c4399c",
       "computedHash": "7b59b1891a108d931bab8fcca8e749b2a893afe686537a93b91a7c08e7a27cc5",
