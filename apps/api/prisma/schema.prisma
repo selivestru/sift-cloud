@@ -1,6 +1,7 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  previewFeatures = ["partialIndexes"]
 }
 
 datasource db {
@@ -11,6 +12,39 @@ model User {
   id           String   @id @default(uuid(7))
   email        String   @unique
   passwordHash String?
+  folders      Folder[]
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+}
+
+model Folder {
+  id        String    @id @default(uuid(7))
+  name      String
+  ownerId   String
+  owner     User      @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  parentId  String?
+  parent    Folder?   @relation("FolderTree", fields: [ownerId, parentId], references: [ownerId, id], onDelete: Restrict, onUpdate: Restrict)
+  children  Folder[]  @relation("FolderTree")
+  files     File[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@unique([ownerId, id])
+  @@unique([ownerId], where: { parentId: null }, map: "Folder_one_root_per_owner")
+  @@index([ownerId, parentId])
+  @@index([ownerId, deletedAt])
+}
+
+model File {
+  id         String    @id @default(uuid(7))
+  name       String
+  storageKey String
+  folder     Folder    @relation(fields: [folderId], references: [id])
+  folderId   String
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  deletedAt  DateTime?
+
+  @@index([folderId, deletedAt])
 }

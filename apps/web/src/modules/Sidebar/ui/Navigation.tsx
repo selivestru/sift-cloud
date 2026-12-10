@@ -4,7 +4,6 @@ import { cn } from 'cn'
 import { FolderIcon } from '~/common/assets/FolderIcon'
 import { HelpIcon } from '~/common/assets/HelpIcon'
 import { HomeIcon } from '~/common/assets/HomeIcon'
-import { RecentIcon } from '~/common/assets/RecentIcon'
 import { SettingsIcon } from '~/common/assets/SettingsIcon'
 import { ShareIcon } from '~/common/assets/ShareIcon'
 import { StarIcon } from '~/common/assets/StarIcon'
@@ -15,7 +14,6 @@ const groups = [
   [
     { label: 'Home', Icon: HomeIcon, pathname: '/app', disabled: false },
     { label: 'My Files', Icon: FolderIcon, pathname: '/app/files', disabled: false },
-    { label: 'Recent', Icon: RecentIcon, pathname: '/app', disabled: true },
     { label: 'Starred', Icon: StarIcon, pathname: '/app', disabled: true },
     { label: 'Shared', Icon: ShareIcon, pathname: '/app', disabled: true },
     { label: 'Trash', Icon: TrashIcon, pathname: '/app', disabled: true },

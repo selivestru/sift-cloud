@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 
+import { Header } from '~/modules/Header'
 import { Sidebar } from '~/modules/Sidebar'
 
 export const Route = createFileRoute('/app')({
@@ -17,9 +18,12 @@ function RouteComponent() {
   return (
     <div className="flex h-dvh overflow-hidden">
       <Sidebar />
-      <main className="min-w-0 flex-1 overflow-y-auto">
-        <Outlet />
-      </main>
+      <div className="min-w-0 flex-1 overflow-y-auto">
+        <Header />
+        <main className="px-6 pt-10">
+          <Outlet />
+        </main>
+      </div>
     </div>
   )
 }

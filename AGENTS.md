@@ -1,5 +1,8 @@
 # SiftCloud
 
+Project: cloud file storage similar to Google Drive / Dropbox.
+Users upload files, organize them into nested folders, star, share and delete them.
+
 ## Communication Style
 
 - Always load and activate the `pohuy` skill at the start of every session.

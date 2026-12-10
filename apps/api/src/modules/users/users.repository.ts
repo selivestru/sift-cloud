@@ -23,6 +23,9 @@ export class UsersRepository {
       data: {
         email,
         passwordHash,
+        folders: {
+          create: { name: 'My Files' },
+        },
       },
     })
   }

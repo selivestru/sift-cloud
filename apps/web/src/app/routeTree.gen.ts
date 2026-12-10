@@ -19,6 +19,7 @@ import { Route as AuthResetPasswordRouteImport } from './../routes/_auth/reset-p
 import { Route as AppIndexRouteImport } from './../routes/app/index'
 import { Route as AppFilesRouteImport } from './../routes/app/files'
 import { Route as AppTrashRouteImport } from './../routes/app/trash'
+import { Route as AppFoldersIdRouteImport } from './../routes/app/folders.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -69,6 +70,11 @@ const AppTrashRoute = AppTrashRouteImport.update({
   path: '/trash',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppFoldersIdRoute = AppFoldersIdRouteImport.update({
+  id: '/folders/$id',
+  path: '/folders/$id',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -80,6 +86,7 @@ export interface FileRoutesByFullPath {
   '/app/files': typeof AppFilesRoute
   '/app/trash': typeof AppTrashRoute
   '/app/': typeof AppIndexRoute
+  '/app/folders/$id': typeof AppFoldersIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/app/files': typeof AppFilesRoute
   '/app/trash': typeof AppTrashRoute
   '/app': typeof AppIndexRoute
+  '/app/folders/$id': typeof AppFoldersIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/app/files': typeof AppFilesRoute
   '/app/trash': typeof AppTrashRoute
   '/app/': typeof AppIndexRoute
+  '/app/folders/$id': typeof AppFoldersIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/app/files'
     | '/app/trash'
     | '/app/'
+    | '/app/folders/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/app/files'
     | '/app/trash'
     | '/app'
+    | '/app/folders/$id'
   id:
     | '__root__'
     | '/'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/app/files'
     | '/app/trash'
     | '/app/'
+    | '/app/folders/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -218,6 +230,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppTrashRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/app/folders/$id': {
+      id: '/app/folders/$id'
+      path: '/folders/$id'
+      fullPath: '/app/folders/$id'
+      preLoaderRoute: typeof AppFoldersIdRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
   }
 }
 
@@ -243,12 +262,14 @@ interface AppRouteRouteChildren {
   AppFilesRoute: typeof AppFilesRoute
   AppTrashRoute: typeof AppTrashRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppFoldersIdRoute: typeof AppFoldersIdRoute
 }
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppFilesRoute: AppFilesRoute,
   AppTrashRoute: AppTrashRoute,
   AppIndexRoute: AppIndexRoute,
+  AppFoldersIdRoute: AppFoldersIdRoute,
 }
 
 const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(

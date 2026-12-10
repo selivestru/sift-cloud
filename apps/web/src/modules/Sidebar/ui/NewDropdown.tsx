@@ -1,8 +1,6 @@
 import { Button, Dropdown, Label } from '@heroui/react'
 
-import { FileUploadIcon } from '~/common/assets/FileUploadIcon'
 import { FolderPlusIcon } from '~/common/assets/FolderPlusIcon'
-import { FolderUploadIcon } from '~/common/assets/FolderUploadIcon'
 import { PlusIcon } from '~/common/assets/PlusIcon'
 import { useMediaQuery } from '~/common/hooks/useMediaQuery'
 
@@ -27,14 +25,14 @@ export const NewDropdown = () => {
             <FolderPlusIcon />
             <Label>New folder</Label>
           </Dropdown.Item>
-          <Dropdown.Item id="upload-file" textValue="Upload file">
+          {/* <Dropdown.Item id="upload-file" textValue="Upload file">
             <FileUploadIcon />
             <Label>Upload file</Label>
           </Dropdown.Item>
           <Dropdown.Item id="upload-folder" textValue="Upload folder">
             <FolderUploadIcon />
             <Label>Upload folder</Label>
-          </Dropdown.Item>
+          </Dropdown.Item> */}
         </Dropdown.Menu>
       </Dropdown.Popover>
     </Dropdown>
