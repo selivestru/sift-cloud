@@ -34,6 +34,7 @@ model Folder {
   @@unique([ownerId], where: { parentId: null }, map: "Folder_one_root_per_owner")
   @@index([ownerId, parentId])
   @@index([ownerId, deletedAt])
+  @@index([ownerId, parentId, createdAt, id], where: { deletedAt: null }, map: "Folder_live_contents_idx")
 }
 
 model File {
@@ -47,4 +48,5 @@ model File {
   deletedAt  DateTime?
 
   @@index([folderId, deletedAt])
+  @@index([folderId, createdAt, id], where: { deletedAt: null }, map: "File_live_contents_idx")
 }

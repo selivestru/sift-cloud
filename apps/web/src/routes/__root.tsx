@@ -14,7 +14,7 @@ export const Route = createRootRouteWithContext<{
 }>()({
   beforeLoad: async ({ context }) => {
     const user = await context.queryClient.query(currentUserQueryOptions)
-    return { user }
+    return { user: user?.data ?? null }
   },
   pendingComponent: RootPendingComponent,
   errorComponent: RootErrorComponent,

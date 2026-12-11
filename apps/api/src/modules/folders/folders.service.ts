@@ -1,15 +1,11 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
+import { type CreateFolder } from '@sift-cloud/shared'
 
 import { FoldersRepository } from './folders.repository.js'
-import { type CreateFolder } from './folders.schema.js'
 
 @Injectable()
 export class FoldersService {
   constructor(private readonly foldersRepository: FoldersRepository) {}
-
-  findAll(ownerId: string) {
-    return this.foldersRepository.findAll(ownerId)
-  }
 
   async findOne(ownerId: string, id: string) {
     const folder = await this.foldersRepository.findOne(ownerId, id)

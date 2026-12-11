@@ -5,17 +5,10 @@ import { PrismaService } from '~/infrastructure/prisma/prisma.service.js'
 
 @Injectable()
 export class FoldersRepository {
-  constructor(private readonly prisma: PrismaService) {}
-
-  findAll(ownerId: string): Promise<Folder[]> {
-    return this.prisma.$queryRaw<Folder[]>(Prisma.sql`
-      ${this.visibleFolders(ownerId)}
-      SELECT * FROM visible_folders ORDER BY "createdAt", "id"
-    `)
-  }
+  constructor(private readonly prismaService: PrismaService) {}
 
   async findOne(ownerId: string, id?: string): Promise<Folder | null> {
-    const folders = await this.prisma.$queryRaw<Folder[]>(Prisma.sql`
+    const folders = await this.prismaService.$queryRaw<Folder[]>(Prisma.sql`
       ${this.visibleFolders(ownerId)}
       SELECT * FROM visible_folders
       WHERE ${id === undefined ? Prisma.sql`"parentId" IS NULL` : Prisma.sql`"id" = ${id}`}
@@ -24,7 +17,7 @@ export class FoldersRepository {
   }
 
   create(ownerId: string, parentId: string, name: string) {
-    return this.prisma.folder.create({
+    return this.prismaService.folder.create({
       data: { ownerId, parentId, name },
     })
   }

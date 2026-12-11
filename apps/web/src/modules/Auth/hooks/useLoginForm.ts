@@ -33,43 +33,39 @@ export const useLoginForm = () => {
       },
     },
     onSubmit: async ({ value }) => {
-      await mutation.mutateAsync(value)
-      await navigate({ to: '/app' })
+      if (form.state.isSubmitting) return
+
+      setSubmitError(null)
+
+      const submittedValues = form.state.values
+
+      try {
+        await mutation.mutateAsync(value)
+        await navigate({ to: '/app' })
+      } catch (error) {
+        if (form.state.values === submittedValues) {
+          const apiError = normalizeApiError(error)
+
+          if (apiError.kind === 'validation' && apiError.details?.length) {
+            for (const issue of apiError.details) {
+              const name = issue.path[0] as keyof LoginFormValues
+              form.setFieldMeta(name, (meta) => ({
+                ...meta,
+                errorMap: { ...meta.errorMap, onServer: issue },
+              }))
+            }
+            return
+          }
+
+          setSubmitError(
+            getApiErrorMessage(error, {
+              codes: { INVALID_CREDENTIALS: 'Invalid email or password.' },
+            }),
+          )
+        }
+      }
     },
   })
 
-  const submit = async () => {
-    if (form.state.isSubmitting) return
-
-    setSubmitError(null)
-
-    const submittedValues = form.state.values
-
-    try {
-      await form.handleSubmit()
-    } catch (error) {
-      if (form.state.values === submittedValues) {
-        const apiError = normalizeApiError(error)
-
-        if (apiError.kind === 'validation' && apiError.details?.length) {
-          for (const issue of apiError.details) {
-            const name = issue.path[0] as keyof LoginFormValues
-            form.setFieldMeta(name, (meta) => ({
-              ...meta,
-              errorMap: { ...meta.errorMap, onServer: issue },
-            }))
-          }
-          return
-        }
-
-        setSubmitError(
-          getApiErrorMessage(error, {
-            codes: { INVALID_CREDENTIALS: 'Invalid email or password.' },
-          }),
-        )
-      }
-    }
-  }
-
-  return { form, submit, submitError }
+  return { form, submitError }
 }

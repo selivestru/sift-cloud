@@ -10,7 +10,7 @@ import { getZodErrorMessage } from '~/common/utils/getZodErrorMessage'
 import { useRegisterForm } from '../hooks/useRegisterForm'
 
 export const RegisterForm = () => {
-  const { form, submit, submitError } = useRegisterForm()
+  const { form, submitError } = useRegisterForm()
 
   return (
     <form
@@ -18,7 +18,7 @@ export const RegisterForm = () => {
       className="space-y-4"
       onSubmit={(event) => {
         event.preventDefault()
-        void submit()
+        void form.handleSubmit()
       }}
     >
       <ErrorAlert title="Couldn’t sign up" message={submitError} />
@@ -74,7 +74,7 @@ export const RegisterForm = () => {
 
       <form.Subscribe selector={(state) => state.isSubmitting}>
         {(isSubmitting) => (
-          <Button fullWidth type="submit" isPending={isSubmitting} isDisabled={isSubmitting}>
+          <Button fullWidth type="submit" isPending={isSubmitting}>
             {({ isPending }) => (
               <>
                 <Show when={isPending}>

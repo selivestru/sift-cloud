@@ -10,7 +10,7 @@ import { getZodErrorMessage } from '~/common/utils/getZodErrorMessage'
 import { useLoginForm } from '../hooks/useLoginForm'
 
 export const LoginForm = () => {
-  const { form, submit, submitError } = useLoginForm()
+  const { form, submitError } = useLoginForm()
 
   return (
     <form
@@ -18,7 +18,7 @@ export const LoginForm = () => {
       className="space-y-4"
       onSubmit={(event) => {
         event.preventDefault()
-        void submit()
+        void form.handleSubmit()
       }}
     >
       <ErrorAlert title="Couldn’t sign in" message={submitError} />
@@ -58,7 +58,7 @@ export const LoginForm = () => {
 
       <form.Subscribe selector={(state) => state.isSubmitting}>
         {(isSubmitting) => (
-          <Button fullWidth type="submit" isPending={isSubmitting} isDisabled={isSubmitting}>
+          <Button fullWidth type="submit" isPending={isSubmitting}>
             {({ isPending }) => (
               <>
                 <Show when={isPending}>

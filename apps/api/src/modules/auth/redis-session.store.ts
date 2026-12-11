@@ -104,21 +104,21 @@ const deserialize = (value: string, activity: string): SessionRecord => {
 export class RedisSessionStore implements SessionStore {
   constructor(
     storage: AuthenticationStorage,
-    private readonly redis: RedisService,
+    private readonly redisService: RedisService,
   ) {
     storage.registerSource({ sessions: this })
   }
 
   async getSession(id: string): Promise<SessionRecord | undefined> {
     return this.run(async () => {
-      const [value, activity] = await this.redis.hmget(sessionKey(id), 'record', 'activity')
+      const [value, activity] = await this.redisService.hmget(sessionKey(id), 'record', 'activity')
       return value === null || activity === null ? undefined : deserialize(value, activity)
     })
   }
 
   async createSession(record: SessionRecord): Promise<void> {
     await this.run(async () => {
-      await this.redis.eval(
+      await this.redisService.eval(
         createScript,
         2,
         sessionKey(record.id),
@@ -133,17 +133,17 @@ export class RedisSessionStore implements SessionStore {
 
   async touchSession(id: string, lastActiveAt: Date): Promise<void> {
     await this.run(async () => {
-      await this.redis.eval(touchScript, 1, sessionKey(id), lastActiveAt.getTime())
+      await this.redisService.eval(touchScript, 1, sessionKey(id), lastActiveAt.getTime())
     })
   }
 
   async deleteSession(id: string): Promise<boolean> {
     return this.run(async () => {
-      const [value, activity] = await this.redis.hmget(sessionKey(id), 'record', 'activity')
+      const [value, activity] = await this.redisService.hmget(sessionKey(id), 'record', 'activity')
       if (value === null || activity === null) return false
       const record = deserialize(value, activity)
       return (
-        (await this.redis.eval(
+        (await this.redisService.eval(
           deleteScript,
           2,
           sessionKey(id),
@@ -158,8 +158,8 @@ export class RedisSessionStore implements SessionStore {
   async listUserSessions(userId: string): Promise<SessionRecord[]> {
     return this.run(async () => {
       for (let attempt = 0; attempt < 5; attempt++) {
-        const ids = await this.redis.smembers(userKey(userId))
-        const values = await this.redis.eval(
+        const ids = await this.redisService.smembers(userKey(userId))
+        const values = await this.redisService.eval(
           snapshotScript,
           ids.length + 1,
           userKey(userId),
@@ -177,8 +177,8 @@ export class RedisSessionStore implements SessionStore {
   async deleteUserSessions(userId: string): Promise<void> {
     await this.run(async () => {
       for (let attempt = 0; attempt < 5; attempt++) {
-        const ids = await this.redis.smembers(userKey(userId))
-        const deleted = await this.redis.eval(
+        const ids = await this.redisService.smembers(userKey(userId))
+        const deleted = await this.redisService.eval(
           deleteUserScript,
           ids.length + 1,
           userKey(userId),

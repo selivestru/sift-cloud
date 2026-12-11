@@ -5,5 +5,6 @@ export const Route = createFileRoute('/app/folders/$id')({
 })
 
 function RouteComponent() {
-  return <div>Hello "/app/folders"!</div>
+  const { id } = Route.useParams()
+  return <div>Folder {id}</div>
 }

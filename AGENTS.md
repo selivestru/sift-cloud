@@ -43,5 +43,6 @@ Users upload files, organize them into nested folders, star, share and delete th
 - Export explicitly with `export { ... }`; do not use `export *`.
 - Use Zod for validation.
 - Prefer arrow functions where possible. Use `??` for fallbacks that should preserve `false`, `0`, and `''`.
+- React components must use a block body and an explicit `return`; do not use implicit returns for components.
 - For conditional rendering, use `Show` from `~/common/ui/Show`; for multiple branches, use `run` from `~/common/utils/run`.
 - Do not add code comments.
